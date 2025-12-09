@@ -1,9 +1,9 @@
 import React from "react";
-import { OurPromisesStyle } from "./our-promises-style.js";
+import { TrustedByStyle } from "./trusted-by-style.js";
 
 const OurPromisesComponent = () => {
   return (
-    <OurPromisesStyle>
+    <TrustedByStyle>
       <h1>Our Promises</h1>
       <p className="promise-sub">
         As part of our high-quality service, we’d like to offer something extra too.
@@ -40,7 +40,7 @@ const OurPromisesComponent = () => {
           <div className="desc">Your data is safe and protected.</div>
         </div>
       </div>
-    </OurPromisesStyle>
+    </TrustedByStyle>
   );
 };
 

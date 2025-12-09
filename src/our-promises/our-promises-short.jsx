@@ -16,7 +16,7 @@ const OurPromisesComponent = () => (
   <OurPromisesStyle>
     <div className="paras">
       <h1>Our Promise</h1>
-      <p>As part of our high quality service, we'd like to offer something extra too.</p>
+      <p>As part of our high quality service, we'd like to offer somthing extra too.</p>
     </div>
     <div className="parent">
       {promises.map((promise, index) => (
