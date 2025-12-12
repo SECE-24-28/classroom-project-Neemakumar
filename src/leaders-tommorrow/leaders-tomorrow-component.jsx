@@ -1,5 +1,5 @@
 import React from "react";
-import { LeadersTomorrowStyle } from "./leaders-tomorrow-style.jsx";
+import { LeadersTomorrowStyle } from "./leaders-tomorrow-style";
 const LeadersTomorrowComponent = () => {
   return (
     <LeadersTomorrowStyle>

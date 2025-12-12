@@ -1,19 +1,17 @@
 import React from "react";
-import { PostionStyle } from "./position-style";
-const PostionComponent = () => {
+import { PositioningStyle } from "./position-style";
+const PositioningComponent = () => {
   return (
-    <PostionStyle>
-      <div className="element"></div>
-      <div className="element__one"></div>
-      <div className="element__one"></div>
-      <div className="element__one"></div>
-      <div className="element__one"></div>
-      <div className="element__one"></div>
-      <div className="element__one"></div>
+    <PositioningStyle>
+      <div className="element-one"></div>
+      <div className="element-two"></div>
+      <div className="element-three"></div>
+      <div className="element-four"></div>
       <div className="square">
-        <div className="square__element"></div>
+        <div className="square-one"></div>
       </div>
-    </PostionStyle>
+    </PositioningStyle>
   );
 };
-export default PostionComponent;
+
+export default PositioningComponent;

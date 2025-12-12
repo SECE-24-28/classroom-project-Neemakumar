@@ -1,47 +1,84 @@
 import React from "react";
-import { TrustedByStyle } from "./trusted-by-style.js";
+import { TrustedByStyle } from "./trusted-by-style";
+import { TrustedByData } from "./trusted-by-data";
+import { useParams } from "react-router-dom";
 
-const OurPromisesComponent = () => {
+const renderIconSvg = (icon, color) => {
+  const path = icon.icon[4];
+
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      data-prefix="fas"
+      data-icon={icon.iconName}
+      className={`svg-inline--fa fa-${icon.iconName} fa-xl`}
+      role="img"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={`0 0 ${icon.icon[0]} ${icon.icon[1]}`}
+      color={color}
+    >
+      <path fill="currentColor" d={path}></path>
+    </svg>
+  );
+};
+
+const TrustedByComponent = () => {
+  const {id } = useParams();
+  console.log(`The Id is : ${id}`);
   return (
     <TrustedByStyle>
-      <h1>Our Promises</h1>
-      <p className="promise-sub">
-        As part of our high-quality service, we’d like to offer something extra too.
-      </p>
-
       <div className="parent">
-        <div className="child">
-          <div className="title">Top Code Quality</div>
-          <div className="desc">Clean, structured, and professional code.</div>
+        <div>
+          <h1 className="title">Trusted By</h1>
         </div>
+        <div className="element">
+          {TrustedByData.map((item, index) => {
+            const boundaryClass =
+              item.boundaryType === "up"
+                ? "image-boundary-up"
+                : "image-boundary-down";
 
-        <div className="child">
-          <div className="title">Responsive</div>
-          <div className="desc">Designs adapt smoothly on all devices.</div>
-        </div>
+            const boundaryStyle = { backgroundColor: item.color };
 
-        <div className="child">
-          <div className="title">Fast Turnaround</div>
-          <div className="desc">Projects completed quickly without compromise.</div>
-        </div>
+            let backgroundDivs;
 
-        <div className="child">
-          <div className="title">Trusted Team</div>
-          <div className="desc">Reliable and professional team results.</div>
-        </div>
-
-        <div className="child">
-          <div className="title">Lifetime Support</div>
-          <div className="desc">Continuous help after delivery.</div>
-        </div>
-
-        <div className="child">
-          <div className="title">Secure & Confidential</div>
-          <div className="desc">Your data is safe and protected.</div>
+            if (item.boundaryType === "down") {
+              backgroundDivs = (
+                <>
+                  <div
+                    className="upper-background"
+                    style={{ backgroundColor: item.color }}
+                  ></div>
+                </>
+              );
+            } else {
+              backgroundDivs = (
+                <div
+                  className="lower-background"
+                  style={{ backgroundColor: item.color }}
+                ></div>
+              );
+            }
+            return (
+              <div className="item" key={index}>
+                <div className="main-area">
+                  <div className={boundaryClass} style={boundaryStyle}>
+                    <div className="image">
+                      {renderIconSvg(item.icon, item.color)}
+                    </div>
+                  </div>
+                  <div className="subtitle">{item.subtitle}</div>
+                  <div className="para">{item.para}</div>
+                </div>
+                {backgroundDivs}
+              </div>
+            );
+          })}
         </div>
       </div>
     </TrustedByStyle>
   );
 };
 
-export default OurPromisesComponent;
+export default TrustedByComponent;

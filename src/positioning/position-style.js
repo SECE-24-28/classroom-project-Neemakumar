@@ -1,33 +1,44 @@
 import styled from "styled-components";
-export const PostionStyle = styled.div`
-  position: absolute;
-  .element {
+export const PositioningStyle = styled.div`
+  .element-one {
+    background-color: aqua;
     width: 300px;
     height: 300px;
-    background-color: yellow;
-    //position: sticky;
-    position: relative;
-    top: 100px;
-    //left: 500px;
+    position: sticky;
+    // position: relative;
+    top: 50px;
+    // left: 500px;
   }
-  .element__one {
-    width: 300px;
-    height: 300px;
+  .element-two {
     background-color: green;
-    margin-top: 20px;
+    width: 300px;
+    height: 300px;
   }
+  .element-three {
+    background-color: navy;
+    width: 300px;
+    height: 300px;
+  }
+  .element-four {
+    background-color: magenta;
+    width: 300px;
+    height: 300px;
+  }
+
   .square {
-    width: 1000px;
-    height: 1000px;
     background-color: red;
-    // position: absolute;
+    width: 900px;
+    height: 900px;
+    position: absolute;
+    // position: relative;
   }
-  .square__element {
-    background-color: yellow;
+
+  .square-one {
+    background-color: black;
     width: 200px;
     height: 200px;
     position: relative;
-    left: 1000px;
-    top: 100px;
+    top: 200px;
+    left: 500px;
   }
 `;
