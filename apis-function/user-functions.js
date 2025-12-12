@@ -1,96 +1,80 @@
 const User = require("../models/user");
+exports.createUser = async (req, res) => {
+  try {
+    const { firstName, lastName, email, mobileNumber, password } = req.body;
+    const creatUser = await User.create({
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      mobileNumber: mobileNumber,
+      password: password,
+    });
+    return res.status(201).json({
+      success: true,
+      message: "User is created successfully",
+    });
+  } catch (e) {
+    res.status(500).json({
+      success: false,
+      error: e,
+    });
+  }
+};
 
-// ================= CREATE ONE USER ==================
-const createUser = async (req, res) => {
+exports.createManyUsers = async (req, res) => {
   try {
     const { details } = req.body;
-
-    const createdUser = await User.create({
-      firstName: details.firstName,
-      lastName: details.lastName,
-      email: details.email,
-    });
-
-    return res.status(200).json({
+    const createUser = await User.insertMany(details);
+    return res.status(201).json({
       success: true,
-      message: "User created successfully",
-      data: createdUser,
+      message: "Users created successfully",
     });
   } catch (e) {
-    console.log("Create User Error:", e.message);
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      error: e.message,
+      error: e,
     });
   }
 };
-
-// ================= CREATE MANY USERS ==================
-const createManyUsers = async (req, res) => {
+exports.getAllUsers = async (req, res) => {
   try {
-    const { details } = req.body;
-
-    const created = await User.insertMany(details);
-
+    const getDetails = await User.find();
+    // console.log("The users details:", getDetails);
     return res.status(200).json({
       success: true,
-      message: "Many users created successfully",
-      data: created,
+      data: getDetails,
     });
   } catch (e) {
-    console.log("Create Many Users Error:", e.message);
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      error: e.message,
+      error: e,
     });
   }
 };
-
-// ================= GET ALL USERS ==================
-const getAllUsers = async (req, res) => {
+exports.updateEmail = async (req, res) => {
   try {
-    const users = await User.find();
-
-    return res.status(200).json({
-      success: true,
-      data: users,
-    });
-  } catch (e) {
-    console.log("Get Users Error:", e.message);
-    return res.status(500).json({
-      success: false,
-      error: e.message,
-    });
-  }
-};
-
-// ================= UPDATE EMAIL ==================
-const updateEmail = async (req, res) => {
-  try {
-    const { name, email } = req.body;
-
-    await User.updateOne(
-      { firstName: name },
+    const {firstName, email } = req.body;
+    const updateResult = await User.updateOne(
+      { firstName: firstName },
       { $set: { email: email } }
     );
-
+    
+    if (updateResult.matchedCount === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+    
     return res.status(200).json({
       success: true,
-      message: "Email updated",
+      message: "Email updated successfully",
+      modifiedCount: updateResult.modifiedCount
     });
   } catch (e) {
-    console.log("Update Email Error:", e.message);
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      error: e.message,
+      error: e,
     });
   }
-};
-
-// ================= EXPORT ALL FUNCTIONS ==================
-module.exports = {
-  createUser,
-  createManyUsers,
-  getAllUsers,
-  updateEmail,
 };
