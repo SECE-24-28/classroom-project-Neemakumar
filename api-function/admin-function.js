@@ -133,3 +133,35 @@ exports.getAssignmentResults = async (req, res) => {
     });
   }
 };
+
+exports.getAllAssignments = async (req, res) => {
+  try {
+    const { adminId } = req.query;
+    const adminData = await admin.findById(adminId).populate("listOfAssignments");
+    return res.status(200).json({
+      success: true,
+      assignments: adminData.listOfAssignments,
+    });
+  } catch (e) {
+    return res.status(404).json({
+      success: false,
+      error: e,
+    });
+  }
+};
+
+exports.getAssignmentById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const assignment = await Assignment.findById(id).populate("assignmentCompleted");
+    return res.status(200).json({
+      success: true,
+      assignment,
+    });
+  } catch (e) {
+    return res.status(404).json({
+      success: false,
+      error: e,
+    });
+  }
+};
