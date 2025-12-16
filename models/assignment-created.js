@@ -2,11 +2,11 @@ const mongoose = require("mongoose");
 const AssignmentCreated = new mongoose.Schema({
   assignmentName: {
     type: String,
-    require: true,
+    required: true,
   },
   deadline: {
     type: Date,
-    require: true,
+    required: true,
   },
   assignmentCompleted: [
     {

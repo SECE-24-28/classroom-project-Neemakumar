@@ -13,7 +13,7 @@ const AssignmentCompleted = new mongoose.Schema({
   },
   completedTime: {
     type: Date,
-    require: true,
+    required: true,
   },
 });
 module.exports = mongoose.model("AssignmentCompleted", AssignmentCompleted);

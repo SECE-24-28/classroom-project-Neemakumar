@@ -4,7 +4,10 @@ const {
   adminSignup,
   fetchAssignments,
   submitTest,
+  userLogin,
+  adminLogin,
 } = require("../api-function/user-function");
+const { auth, isUser, isAdmin } = require("../middleware/auth");
 // const {
 //   createUser,
 //   createManyUsers,
@@ -18,7 +21,9 @@ const {
 const router = express.Router();
 router.post("/userSignup", createUser);
 router.post("/adminSignup", adminSignup);
-router.get("/allAssignments", fetchAssignments);
-router.put("/submitTest", submitTest);
+router.get("/allAssignments", auth, isUser, fetchAssignments);
+router.put("/submitTest", auth, isUser, submitTest);
+router.post("/userLogin", userLogin);
+router.post("/adminLogin", adminLogin);
 // router.get("/fetchProfile")
 module.exports = router;

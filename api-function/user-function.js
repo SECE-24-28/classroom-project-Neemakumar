@@ -2,6 +2,9 @@ const Admin = require("../models/admin");
 const User = require("../models/user");
 const assignmentCompleted = require("../models/assignment-completed");
 const assignmentCreated = require("../models/assignment-created");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+
 exports.createUser = async (req, res) => {
   try {
     const {
@@ -14,6 +17,7 @@ exports.createUser = async (req, res) => {
       password,
     } = req.body;
     // console.log("Hello I am COMING OVER HERE");
+    const bcryptedPassword = await bcrypt.hash(password, 10);
     const [checkDetails, checkUserDetails] = await Promise.all([
       Admin.findOne({ mobileNumber, email }),
       User.findOne({ mobileNumber, email }),
@@ -31,7 +35,7 @@ exports.createUser = async (req, res) => {
       mobileNumber,
       collegeName,
       active: false,
-      password,
+      password: bcryptedPassword,
     });
 
     await Admin.findOneAndUpdate(
@@ -49,6 +53,7 @@ exports.createUser = async (req, res) => {
     });
   }
 };
+
 exports.adminSignup = async (req, res) => {
   try {
     const {
@@ -76,13 +81,14 @@ exports.adminSignup = async (req, res) => {
         message: "Admin already exists",
       });
     }
+    const bcryptedPassword = await bcrypt.hash(password, 10);
     const createAdmin = await Admin.create({
       firstName,
       secondName,
       email,
       mobileNumber,
       collegeName,
-      password,
+      password: bcryptedPassword,
     });
     return res.status(200).json({
       success: true,
@@ -95,6 +101,7 @@ exports.adminSignup = async (req, res) => {
     });
   }
 };
+
 exports.fetchAssignments = async (req, res) => {
   try {
     const { userId } = req.query;
@@ -112,11 +119,6 @@ exports.fetchAssignments = async (req, res) => {
     });
   }
 };
-// exports.fetchUserDetails=async(req,res)=>{
-//   try{
-
-//   }
-// }
 
 exports.submitTest = async (req, res) => {
   try {
@@ -154,6 +156,115 @@ exports.submitTest = async (req, res) => {
     return res.status(404).json({
       success: false,
       error: e,
+    });
+  }
+};
+
+exports.userLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const checkUser = await User.findOne({ email: email });
+    if (!checkUser) {
+      return res.status(400).json({
+        success: false,
+        message: "Account is not registered",
+      });
+    }
+    if (checkUser.active === false) {
+      return res.status(400).json({
+        success: false,
+        message: "Account is deactivated",
+      });
+    }
+    const isMatch = await bcrypt.compare(password, checkUser.password);
+    if (isMatch === false) {
+      return res.status(400).json({
+        success: false,
+        message: "Password is not correct",
+      });
+    }
+    const token = jwt.sign(
+      {
+        email: checkUser.email,
+        id: checkUser._id,
+        accountType: "User",
+        collegeName: checkUser.collegeName,
+      },
+      process.env.JWT,
+      { expiresIn: "24h" }
+    );
+    const userObj = checkUser.toObject();
+    userObj.password = undefined;
+    userObj.accountType = "User";
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged in successfully",
+      token,
+      userDetails: userObj,
+    });
+  } catch (e) {
+    console.log("The error:", e);
+
+    res.status(404).json({
+      success: false,
+      error: e,
+    });
+  }
+};
+
+exports.adminLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required",
+      });
+    }
+
+    const checkAdmin = await Admin.findOne({ email: email });
+    if (!checkAdmin) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, checkAdmin.password);
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        email: checkAdmin.email,
+        id: checkAdmin._id,
+        accountType: "Admin",
+        collegeName: checkAdmin.collegeName,
+      },
+      process.env.JWT,
+      { expiresIn: "24h" }
+    );
+
+    const adminResponse = checkAdmin.toObject();
+    delete adminResponse.password;
+
+    return res.status(200).json({
+      success: true,
+      message: "Admin logged in successfully",
+      token,
+      adminDetails: adminResponse,
+    });
+  } catch (e) {
+    console.error("Admin login error:", e);
+    res.status(500).json({
+      success: false,
+      error: e.message,
     });
   }
 };

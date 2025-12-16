@@ -2,31 +2,31 @@ const mongoose = require("mongoose");
 const User = new mongoose.Schema({
   firstName: {
     type: String,
-    require: true,
+    required: true,
   },
   secondName: {
     type: String,
-    require: true,
+    required: true,
   },
   email: {
     type: String,
-    require: true,
+    required: true,
   },
   mobileNumber: {
     type: String,
-    require: true,
+    required: true,
   },
   collegeName: {
     type: String,
-    require: true,
+    required: true,
   },
   active: {
     type: Boolean,
-    require: true,
+    required: true,
   },
   password: {
     type: String,
-    require: true,
+    required: true,
   },
   setOfAssignmentsAssigned: [
     {
